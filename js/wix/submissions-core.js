@@ -49,7 +49,13 @@ export const SUBMITTED_OK = new Set(["CONFIRMED", "PENDING", "PAYMENT_WAITING"])
  * Strip visitor-added formatting from a phone number — submit this, not the raw control text.
  * Wix keeps digits and the leading + only (normalize-values.ts acceptPhoneValue).
  */
-export const normalizePhone = (v) => String(v ?? "").replace(/[^0-9+]/g, "");
+// Anikin local change: Wix wants E.164, visitors type 416-477-4755. A 10-digit North American
+// number (or 11 starting with 1) gets its +1; a number already starting with + is left alone.
+export const normalizePhone = (v) => {
+    const s = String(v ?? "").replace(/[^0-9+]/g, "");
+    if (/^[2-9]\d{9}$/.test(s)) return "+1" + s;
+    return /^1[2-9]\d{9}$/.test(s) ? "+" + s : s;
+};
 /**
  * "example.com/page" → "https://example.com/page". Wix's own field prefixes a scheme on blur
  * when the text looks like a domain; a value that already has one, or does not look like a
