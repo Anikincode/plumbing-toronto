@@ -1,8 +1,12 @@
-// One blog post, read live from Wix Blog by its slug (post.html?slug=...).
+// Fallback for post.html?slug=... A post that has a static page is sent there; one published
+// after the last build is still read live from Wix Blog.
+import paths from "/js/post-paths.js";
 import { createPostStore } from "/js/wix/post-store.js";
 import { esc, postCard, sized } from "/js/cards.js";
 
 const slug = new URLSearchParams(location.search).get("slug") || "";
+if (paths[slug]) location.replace(paths[slug]);
+
 const titleEl = document.querySelector("[data-post-title]");
 const metaEl = document.querySelector("[data-post-meta]");
 const catsEl = document.querySelector("[data-post-cats]");

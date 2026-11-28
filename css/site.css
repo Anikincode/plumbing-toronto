@@ -293,6 +293,7 @@ p { margin: 0 0 1em; }
 .post-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .post-card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
   overflow: hidden; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.post-card[hidden] { display: none; }
 .post-card:hover { border-color: var(--copper); color: var(--ink); transform: translateY(-2px); }
 .post-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-2); }
 .post-card-body { padding: 18px 20px 22px; display: grid; gap: 8px; align-content: start; }

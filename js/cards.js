@@ -1,4 +1,6 @@
 // Shared helpers for the blog cards (home, blog, post pages).
+import paths from "/js/post-paths.js";
+
 export function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
@@ -11,7 +13,7 @@ export function sized(url, w, h) {
 }
 
 export function postHref(slug) {
-  return "/post.html?slug=" + encodeURIComponent(slug);
+  return paths[slug] || "/post.html?slug=" + encodeURIComponent(slug);
 }
 
 export function postCard(p, categoryLabel) {
