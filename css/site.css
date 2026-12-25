@@ -1,4 +1,21 @@
 /* Plumbing Toronto: ink, warm paper and copper, after the black badge logo and copper pipe. */
+/* ---------- fonts: served from /fonts, so no third-party stylesheet holds up the first paint. Google's latin files (OFL); Archivo is
+   trimmed to the range used here (weight 600 to 800, width 82% to 100%), 90 KB -> 41 KB. A new weight or width needs a new file. */
+@font-face { font-family: "Archivo"; font-weight: 600 800; font-stretch: 82% 100%; font-display: swap; src: url(../fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 400 700; font-display: swap; src: url(../fonts/public-sans.woff2) format("woff2"); }
+/* Stand-ins shown until those arrive: Arial / Liberation Sans / Roboto scaled to the same text width, so nothing jumps.
+   unicode-range keeps symbols like ▾ in the system font, as before. */
+@font-face { font-family: "Archivo Arial"; font-weight: 800; font-stretch: 82%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 86.91%; ascent-override: 101.02%; descent-override: 24.16%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Archivo Arial"; font-weight: 700; font-stretch: 82%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 83.45%; ascent-override: 105.21%; descent-override: 25.16%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Archivo Arial"; font-weight: 600 800; font-stretch: 100%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 98.37%; ascent-override: 89.26%; descent-override: 21.35%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Archivo Roboto"; font-weight: 800; font-stretch: 82%; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); size-adjust: 92.15%; ascent-override: 95.28%; descent-override: 22.79%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Archivo Roboto"; font-weight: 700; font-stretch: 82%; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); size-adjust: 88.83%; ascent-override: 98.85%; descent-override: 23.64%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Archivo Roboto"; font-weight: 600 800; font-stretch: 100%; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); size-adjust: 104.7%; ascent-override: 83.86%; descent-override: 20.06%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Public Sans Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"); size-adjust: 104.65%; ascent-override: 90.77%; descent-override: 21.5%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Public Sans Arial"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 99.7%; ascent-override: 95.28%; descent-override: 22.57%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Public Sans Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 105.06%; ascent-override: 90.42%; descent-override: 21.42%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Public Sans Roboto"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); size-adjust: 105.92%; ascent-override: 89.69%; descent-override: 21.24%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+
 :root {
   --ink: #15181c;
   --ink-2: #353b42;
@@ -20,8 +37,8 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-control: 8px;
-  --font-head: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Archivo", "Archivo Arial", "Archivo Roboto", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Public Sans", "Public Sans Arial", "Public Sans Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --shadow: 0 1px 2px rgb(21 24 28 / 6%), 0 8px 24px rgb(21 24 28 / 7%);
 }
 
@@ -315,4 +332,5 @@ p { margin: 0 0 1em; }
 .post-body ul, .post-body ol { padding-left: 1.3em; }
 .post-body li { margin-bottom: 8px; }
 .post-body blockquote { border-left: 4px solid var(--copper); margin: 20px 0; padding: 4px 0 4px 18px; color: var(--ink-2); }
-.post-body img { border-radius: var(--radius-md); margin: 18px 0; }
+.post-body > * { overflow-wrap: anywhere; }
+.post-body img { border-radius: var(--radius-md); margin: 18px 0; max-width: 100%; height: auto; }
